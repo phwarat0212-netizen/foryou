@@ -25,8 +25,16 @@ interface PolaroidCardProps {
   index: number;
 }
 
+function resolvePhotoSrc(src: string): string {
+  const trimmed = src.trim();
+  if (!trimmed) return '';
+  if (/^(https?:|data:|blob:)/i.test(trimmed)) return trimmed;
+  return `${import.meta.env.BASE_URL}${trimmed.replace(/^\/+/, '')}`;
+}
+
 function PolaroidCard({ slot, index }: PolaroidCardProps) {
-  const hasImage = Boolean(slot.src.trim());
+  const imageSrc = resolvePhotoSrc(slot.src);
+  const hasImage = Boolean(imageSrc);
 
   return (
     <figure
@@ -45,7 +53,7 @@ function PolaroidCard({ slot, index }: PolaroidCardProps) {
 
       <div className="polaroid-window">
         {hasImage ? (
-          <img src={slot.src} alt={slot.caption} className="polaroid-img" />
+          <img src={imageSrc} alt={slot.caption} className="polaroid-img" />
         ) : (
           <div className="polaroid-placeholder" aria-label={`กรอบว่าง ${slot.label}`}>
             <div className="placeholder-icon-ring">
