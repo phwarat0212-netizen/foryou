@@ -4,7 +4,6 @@ import {
   Heart,
   Image,
   MailOpen,
-  PencilLine,
   Sparkles,
 } from 'lucide-react';
 import { CountdownConfig } from '../types';
@@ -16,7 +15,6 @@ interface NewYearLetterPageProps {
   isTestMode: boolean;
   onBackToCountdown: () => void;
   onMoreFireworks: () => void;
-  onEditLetter: () => void;
   onCelebrateBurst: () => void;
 }
 
@@ -77,7 +75,6 @@ export default function NewYearLetterPage({
   isTestMode,
   onBackToCountdown,
   onMoreFireworks,
-  onEditLetter,
   onCelebrateBurst,
 }: NewYearLetterPageProps) {
   const [folded, setFolded] = useState(true);
@@ -189,15 +186,6 @@ export default function NewYearLetterPage({
           >
             <Sparkles size={16} />
             จุดพลุเพิ่มอีก
-          </button>
-
-          <button
-            type="button"
-            className="action-secondary-btn"
-            onClick={onEditLetter}
-          >
-            <PencilLine size={15} />
-            แก้คำอวยพร
           </button>
 
           <button

@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Heart,
   PartyPopper,
-  PencilLine,
   RotateCcw,
   Sparkles,
   Volume2,
@@ -11,7 +10,6 @@ import {
 import NightSkyCanvas, { NightSkyHandle } from './components/NightSkyCanvas';
 import CountdownDisplay from './components/CountdownDisplay';
 import NewYearLetterPage from './components/NewYearLetterPage';
-import CustomizeModal from './components/CustomizeModal';
 import { CountdownConfig, TimeRemaining } from './types';
 import { loadConfigFromUrl } from './utils/urlConfig';
 import { HEART_TOASTS, SWEET_QUOTES } from './data/messages';
@@ -52,14 +50,13 @@ export default function App() {
   const navigatedRef = useRef(false);
   const toastTimerRef = useRef<number | null>(null);
 
-  const [config, setConfig] = useState<CountdownConfig>(() => loadConfigFromUrl());
+  const [config] = useState<CountdownConfig>(() => loadConfigFromUrl());
   const [page, setPage] = useState<PageRoute>(() => readRouteFromHash());
   const [previewTargetMs, setPreviewTargetMs] = useState<number | null>(null);
   const [isTestMode, setIsTestMode] = useState(false);
   const [nowMs, setNowMs] = useState(() => Date.now());
   const [quoteIdx, setQuoteIdx] = useState(0);
   const [soundOn, setSoundOn] = useState(false);
-  const [modalOpen, setModalOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [heartPulse, setHeartPulse] = useState(false);
   const [heartCount, setHeartCount] = useState<number>(() => {
@@ -214,7 +211,6 @@ export default function App() {
   };
 
   const handleSkyTap = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (modalOpen) return;
     skyRef.current?.burstHearts(e.clientX, e.clientY, 10);
     musicBox.playHeartPop();
   };
@@ -313,18 +309,6 @@ export default function App() {
             )
           )}
 
-          <button
-            type="button"
-            className="glass-pill-btn"
-            onClick={(e) => {
-              e.stopPropagation();
-              setModalOpen(true);
-            }}
-            title="แก้ข้อความและคัดลอกลิงก์ส่งแฟน"
-          >
-            <PencilLine size={14} />
-            <span className="hide-xs">ส่งให้แฟน</span>
-          </button>
         </nav>
       </header>
 
@@ -369,7 +353,6 @@ export default function App() {
             isTestMode={isTestMode}
             onBackToCountdown={navigateBackToCountdown}
             onMoreFireworks={handleMoreFireworks}
-            onEditLetter={() => setModalOpen(true)}
             onCelebrateBurst={() => {
               skyRef.current?.burstHearts(window.innerWidth / 2, window.innerHeight * 0.48, 22);
               skyRef.current?.launchFireworkSalvo(2);
@@ -419,16 +402,6 @@ export default function App() {
         </div>
       )}
 
-      {/* Customization & Share Link Modal */}
-      <CustomizeModal
-        open={modalOpen}
-        config={config}
-        onSave={(next) => {
-          setConfig(next);
-          showToast('บันทึกข้อความแล้ว คัดลอกลิงก์ส่งได้เลย');
-        }}
-        onClose={() => setModalOpen(false)}
-      />
     </div>
   );
 }
