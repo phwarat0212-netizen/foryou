@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   Heart,
   Image,
+  Lock,
   MailOpen,
   Sparkles,
 } from 'lucide-react';
@@ -70,6 +71,8 @@ function PolaroidCard({ slot, index }: PolaroidCardProps) {
   );
 }
 
+const LETTER_PASSCODE = '2702';
+
 export default function NewYearLetterPage({
   config,
   isTestMode,
@@ -78,9 +81,43 @@ export default function NewYearLetterPage({
   onCelebrateBurst,
 }: NewYearLetterPageProps) {
   const [folded, setFolded] = useState(true);
+  const [unlocked, setUnlocked] = useState(false);
+  const [pin, setPin] = useState('');
+  const [pinError, setPinError] = useState(false);
+  const [shakeKey, setShakeKey] = useState(0);
+  const pinInputRef = useRef<HTMLInputElement | null>(null);
 
   const leftSlots = PHOTO_SLOTS.filter((slot) => slot.side === 'left');
   const rightSlots = PHOTO_SLOTS.filter((slot) => slot.side === 'right');
+
+  const tryUnlock = (value: string) => {
+    if (value === LETTER_PASSCODE) {
+      setPinError(false);
+      setUnlocked(true);
+      setFolded(false);
+      onCelebrateBurst();
+      return true;
+    }
+    setPinError(true);
+    setShakeKey((k) => k + 1);
+    window.setTimeout(() => setPin(''), 280);
+    return false;
+  };
+
+  const handlePinChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const digits = e.target.value.replace(/\D/g, '').slice(0, 4);
+    setPin(digits);
+    if (pinError) setPinError(false);
+    if (digits.length === 4) {
+      tryUnlock(digits);
+    }
+  };
+
+  const handleUnlockSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    tryUnlock(pin);
+  };
 
   // Trigger a gentle welcoming heart burst when arriving on the letter page
   useEffect(() => {
@@ -117,25 +154,89 @@ export default function NewYearLetterPage({
         </p>
 
         {folded ? (
-          <button
-            type="button"
-            className="envelope-closed"
-            onClick={(e) => {
-              e.stopPropagation();
-              setFolded(false);
-              onCelebrateBurst();
-            }}
-            aria-label="เปิดอ่านจดหมายอวยพรปีใหม่"
-          >
-            <div className="envelope-flap" aria-hidden="true" />
-            <div className="envelope-seal" aria-hidden="true">
-              <Heart size={20} fill="currentColor" strokeWidth={1.6} />
-            </div>
-            <div className="envelope-prompt">
-              <span className="envelope-title">จดหมายอวยพรถึง {config.to}</span>
-              <span className="envelope-sub">กดเพื่อเปิดอ่านนะ</span>
-            </div>
-          </button>
+          unlocked ? (
+            <button
+              type="button"
+              className="envelope-closed"
+              onClick={(e) => {
+                e.stopPropagation();
+                setFolded(false);
+                onCelebrateBurst();
+              }}
+              aria-label="เปิดอ่านจดหมายอวยพรปีใหม่"
+            >
+              <div className="envelope-flap" aria-hidden="true" />
+              <div className="envelope-seal" aria-hidden="true">
+                <Heart size={20} fill="currentColor" strokeWidth={1.6} />
+              </div>
+              <div className="envelope-prompt">
+                <span className="envelope-title">จดหมายอวยพรถึง {config.to}</span>
+                <span className="envelope-sub">กดเพื่อเปิดอ่านนะ</span>
+              </div>
+            </button>
+          ) : (
+            <form
+              key={shakeKey}
+              className={`envelope-closed envelope-locked ${pinError ? 'is-error' : ''}`}
+              onSubmit={handleUnlockSubmit}
+              onClick={(e) => {
+                e.stopPropagation();
+                pinInputRef.current?.focus();
+              }}
+            >
+              <div className="envelope-flap" aria-hidden="true" />
+              <div className="envelope-seal" aria-hidden="true">
+                <Lock size={19} strokeWidth={2} />
+              </div>
+
+              <div className="envelope-prompt">
+                <span className="envelope-title">จดหมายอวยพรถึง {config.to}</span>
+                <span className="envelope-sub">ใส่รหัส 4 ตัวเพื่อเปิดอ่านนะ</span>
+                <span className="envelope-hint">คำใบ้: วันเกิดยู+วันเกิดผม</span>
+              </div>
+
+              <div className="pin-box-row" aria-label="ช่องใส่รหัส 4 หลัก">
+                {[0, 1, 2, 3].map((idx) => {
+                  const hasDigit = idx < pin.length;
+                  const isActive = idx === pin.length && pin.length < 4;
+                  return (
+                    <span
+                      key={idx}
+                      className={`pin-slot ${hasDigit ? 'is-filled' : ''} ${isActive ? 'is-active' : ''}`}
+                    >
+                      {hasDigit ? pin[idx] : ''}
+                    </span>
+                  );
+                })}
+                <input
+                  ref={pinInputRef}
+                  type="text"
+                  inputMode="numeric"
+                  pattern="[0-9]*"
+                  autoComplete="one-time-code"
+                  maxLength={4}
+                  value={pin}
+                  onChange={handlePinChange}
+                  className="pin-hidden-input"
+                  aria-label="รหัสผ่าน 4 หลัก"
+                />
+              </div>
+
+              {pinError && (
+                <p className="pin-error-text" role="alert">
+                  รหัสยังไม่ถูกนะ ลองใหม่อีกที
+                </p>
+              )}
+
+              <button
+                type="submit"
+                className="pin-submit-btn"
+                onClick={(e) => e.stopPropagation()}
+              >
+                เปิดอ่าน
+              </button>
+            </form>
+          )
         ) : (
           <article
             className="letter-card letter-card-featured"
