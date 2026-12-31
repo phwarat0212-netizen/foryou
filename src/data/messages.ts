@@ -21,7 +21,6 @@ export const NEW_YEAR_WISHES: string[] = [
   'กินของอร่อยด้วยกันบ่อยๆ',
   'ได้ไปเที่ยวด้วยกัน',
   'สุขภาพแข็งแรง ยิ้มเยอะๆ',
-  'จับมือกันแน่นๆ ทั้งปี',
 ];
 
 export function getDefaultTargetYear(now: Date = new Date()): number {
