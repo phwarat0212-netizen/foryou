@@ -497,7 +497,7 @@ button {
 .polaroid-frame {
   position: relative;
   width: 176px;
-  padding: 10px 10px 14px;
+  padding: 10px 10px 22px;
   border-radius: 10px;
   background: linear-gradient(180deg, #fffdf9 0%, #fff4f6 100%);
   border: 1px solid rgba(255, 255, 255, 0.92);
@@ -573,6 +573,7 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 35%;
   display: block;
 }
 
@@ -604,19 +605,6 @@ button {
   font-size: 0.78rem;
   font-weight: 600;
   color: #9e5671;
-}
-
-.polaroid-caption {
-  margin-top: 8px;
-  font-family: var(--font-cute);
-  font-size: 0.76rem;
-  font-weight: 500;
-  color: #6b4962;
-  text-align: center;
-  line-height: 1.25;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .letter-card-featured {
@@ -1422,7 +1410,7 @@ button {
 
   .polaroid-frame {
     width: 152px;
-    padding: 8px 8px 12px;
+    padding: 8px 8px 18px;
   }
 
   .polaroid-frame:not(:first-child) {
@@ -1483,7 +1471,7 @@ button {
 
   .polaroid-frame {
     width: clamp(102px, 14vw, 132px);
-    padding: 7px 7px 10px;
+    padding: 7px 7px 14px;
     transform: translateX(0) rotate(calc(var(--tilt, 0deg) * 0.65));
   }
 
@@ -1496,11 +1484,6 @@ button {
     width: 40px;
     height: 12px;
     top: -6px;
-  }
-
-  .polaroid-caption {
-    font-size: 0.66rem;
-    margin-top: 6px;
   }
 
   .placeholder-icon-ring {
@@ -1745,7 +1728,7 @@ button {
 
   .polaroid-frame {
     width: clamp(86px, 28.5vw, 106px);
-    padding: 6px 6px 8px;
+    padding: 6px 6px 12px;
   }
 
   .polaroid-frame:not(:first-child) {

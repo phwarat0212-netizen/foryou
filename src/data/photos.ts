@@ -2,9 +2,9 @@ export interface PhotoFrameConfig {
   id: string;
   side: 'left' | 'right';
   label: string;
-  caption: string;
-  /** ใส่พาธรูปที่นี่ เช่น '/photos/1.jpg' (ปล่อยว่างไว้เพื่อให้เป็นกรอบว่างพร้อมใส่รูป) */
+  /** ใส่พาธรูปที่นี่ เช่น '/photos/1.jpg' */
   src: string;
+  objectPosition?: string;
   tiltDeg: number;
   offsetX: number;
   tapeColor: string;
@@ -12,17 +12,14 @@ export interface PhotoFrameConfig {
 
 /**
  * กรอบรูปความทรงจำ 6 ช่อง (ซ้าย 3 / ขวา 3)
- * วิธีใส่รูปถาวร:
- * 1. นำรูปไปวางไว้ที่โฟลเดอร์ d:\foryou\public\photos\ (เช่น 1.jpg - 6.jpg)
- * 2. กรอก src ด้านล่าง เช่น src: '/photos/1.jpg'
  */
 export const PHOTO_SLOTS: PhotoFrameConfig[] = [
   {
     id: 'photo-1',
     side: 'left',
     label: 'รูปที่ 1',
-    caption: 'ใส่รูปคู่ตรงนี้นะ',
-    src: '',
+    src: '/photos/1.jpg',
+    objectPosition: 'center 45%',
     tiltDeg: -7,
     offsetX: -12,
     tapeColor: 'rgba(255, 198, 214, 0.72)',
@@ -31,8 +28,8 @@ export const PHOTO_SLOTS: PhotoFrameConfig[] = [
     id: 'photo-2',
     side: 'left',
     label: 'รูปที่ 2',
-    caption: 'ความทรงจำดีๆ',
-    src: '',
+    src: '/photos/2.jpg',
+    objectPosition: 'center 35%',
     tiltDeg: 5,
     offsetX: 16,
     tapeColor: 'rgba(255, 229, 178, 0.74)',
@@ -41,8 +38,8 @@ export const PHOTO_SLOTS: PhotoFrameConfig[] = [
     id: 'photo-3',
     side: 'left',
     label: 'รูปที่ 3',
-    caption: 'รอยยิ้มที่ชอบ',
-    src: '',
+    src: '/photos/3.jpg',
+    objectPosition: 'center 45%',
     tiltDeg: -4,
     offsetX: -6,
     tapeColor: 'rgba(222, 208, 255, 0.72)',
@@ -51,8 +48,8 @@ export const PHOTO_SLOTS: PhotoFrameConfig[] = [
     id: 'photo-4',
     side: 'right',
     label: 'รูปที่ 4',
-    caption: 'วันพิเศษของเรา',
-    src: '',
+    src: '/photos/4.jpg',
+    objectPosition: 'center 18%',
     tiltDeg: 6,
     offsetX: 12,
     tapeColor: 'rgba(255, 229, 178, 0.74)',
@@ -61,8 +58,8 @@ export const PHOTO_SLOTS: PhotoFrameConfig[] = [
     id: 'photo-5',
     side: 'right',
     label: 'รูปที่ 5',
-    caption: 'ไปเที่ยวด้วยกัน',
-    src: '',
+    src: '/photos/5.jpg',
+    objectPosition: 'center 55%',
     tiltDeg: -5,
     offsetX: -16,
     tapeColor: 'rgba(255, 198, 214, 0.72)',
@@ -71,8 +68,8 @@ export const PHOTO_SLOTS: PhotoFrameConfig[] = [
     id: 'photo-6',
     side: 'right',
     label: 'รูปที่ 6',
-    caption: 'อีกหนึ่งโมเมนต์',
-    src: '',
+    src: '/photos/6.jpg',
+    objectPosition: 'center 38%',
     tiltDeg: 7,
     offsetX: 6,
     tapeColor: 'rgba(196, 232, 255, 0.7)',

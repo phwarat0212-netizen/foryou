@@ -53,7 +53,12 @@ function PolaroidCard({ slot, index }: PolaroidCardProps) {
 
       <div className="polaroid-window">
         {hasImage ? (
-          <img src={imageSrc} alt={slot.caption} className="polaroid-img" />
+          <img
+            src={imageSrc}
+            alt={slot.label}
+            className="polaroid-img"
+            style={slot.objectPosition ? { objectPosition: slot.objectPosition } : undefined}
+          />
         ) : (
           <div className="polaroid-placeholder" aria-label={`กรอบว่าง ${slot.label}`}>
             <div className="placeholder-icon-ring">
@@ -63,8 +68,6 @@ function PolaroidCard({ slot, index }: PolaroidCardProps) {
           </div>
         )}
       </div>
-
-      <figcaption className="polaroid-caption">{slot.caption}</figcaption>
     </figure>
   );
 }
