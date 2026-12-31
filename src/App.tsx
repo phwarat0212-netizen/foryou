@@ -1,9 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Heart,
-  PartyPopper,
-  RotateCcw,
-  Sparkles,
   Volume2,
   VolumeX,
 } from 'lucide-react';
@@ -52,8 +49,6 @@ export default function App() {
 
   const [config] = useState<CountdownConfig>(() => loadConfigFromUrl());
   const [page, setPage] = useState<PageRoute>(() => readRouteFromHash());
-  const [previewTargetMs, setPreviewTargetMs] = useState<number | null>(null);
-  const [isTestMode, setIsTestMode] = useState(false);
   const [nowMs, setNowMs] = useState(() => Date.now());
   const [quoteIdx, setQuoteIdx] = useState(0);
   const [soundOn, setSoundOn] = useState(false);
@@ -73,10 +68,9 @@ export default function App() {
     [config.year]
   );
 
-  const activeTargetMs = previewTargetMs ?? liveTargetMs;
   const timeLeft = useMemo(
-    () => computeRemaining(activeTargetMs, nowMs),
-    [activeTargetMs, nowMs]
+    () => computeRemaining(liveTargetMs, nowMs),
+    [liveTargetMs, nowMs]
   );
 
   const isLetterPage = page === 'letter';
@@ -88,8 +82,7 @@ export default function App() {
     toastTimerRef.current = window.setTimeout(() => setToast(null), 2200);
   }, []);
 
-  const navigateToLetterPage = useCallback((testMode: boolean) => {
-    setIsTestMode(testMode);
+  const navigateToLetterPage = useCallback(() => {
     setPage('letter');
     setRouteHash('letter');
     musicBox.playCelebrationChime();
@@ -98,8 +91,6 @@ export default function App() {
   }, []);
 
   const navigateBackToCountdown = useCallback(() => {
-    setPreviewTargetMs(null);
-    setIsTestMode(false);
     setPage('countdown');
     setRouteHash('countdown');
     setNowMs(Date.now());
@@ -112,8 +103,6 @@ export default function App() {
       const next = readRouteFromHash();
       setPage(next);
       if (next === 'countdown') {
-        setPreviewTargetMs(null);
-        setIsTestMode(false);
         navigatedRef.current = false;
       }
     };
@@ -165,9 +154,9 @@ export default function App() {
 
     if (timeLeft.isComplete && !isLetterPage && !navigatedRef.current) {
       navigatedRef.current = true;
-      navigateToLetterPage(previewTargetMs !== null);
+      navigateToLetterPage();
     }
-  }, [isFinalCountdown, timeLeft.isComplete, timeLeft.totalMs, isLetterPage, previewTargetMs, navigateToLetterPage]);
+  }, [isFinalCountdown, timeLeft.isComplete, timeLeft.totalMs, isLetterPage, navigateToLetterPage]);
 
   useEffect(() => {
     return () => {
@@ -183,31 +172,6 @@ export default function App() {
       showToast(next ? 'เปิดเสียงกระดิ่งแล้ว' : 'ปิดเสียงแล้ว');
       return next;
     });
-  };
-
-  const handleStartTenSecTest = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    navigatedRef.current = false;
-    setIsTestMode(true);
-    setPage('countdown');
-    setRouteHash('countdown');
-    setPreviewTargetMs(Date.now() + 10_200);
-    setNowMs(Date.now());
-    showToast('เทสนับถอยหลัง 10 วิสุดท้าย');
-  };
-
-  const handleInstantTestNewYear = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    navigatedRef.current = true;
-    setPreviewTargetMs(null);
-    navigateToLetterPage(true);
-    showToast('ข้ามปีแล้ว! เปิดอ่านจดหมายได้เลย');
-  };
-
-  const handleExitPreview = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    navigateBackToCountdown();
-    showToast('กลับสู่เวลาจริงแล้ว');
   };
 
   const handleSkyTap = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -284,31 +248,6 @@ export default function App() {
           >
             {soundOn ? <Volume2 size={17} /> : <VolumeX size={17} />}
           </button>
-
-          {!isLetterPage && (
-            previewTargetMs !== null ? (
-              <button
-                type="button"
-                className="glass-pill-btn is-previewing"
-                onClick={handleExitPreview}
-                title="กลับสู่เวลาจริง"
-              >
-                <RotateCcw size={14} />
-                <span>เวลาจริง</span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                className="glass-pill-btn"
-                onClick={handleStartTenSecTest}
-                title="ทดลองนับถอยหลัง 10 วินาทีสุดท้ายก่อนเปลี่ยนหน้า"
-              >
-                <Sparkles size={14} />
-                <span className="hide-xs">เทส 10 วิ</span>
-              </button>
-            )
-          )}
-
         </nav>
       </header>
 
@@ -350,7 +289,7 @@ export default function App() {
         ) : (
           <NewYearLetterPage
             config={config}
-            isTestMode={isTestMode}
+            isTestMode={false}
             onBackToCountdown={navigateBackToCountdown}
             onMoreFireworks={handleMoreFireworks}
             onCelebrateBurst={() => {
@@ -378,18 +317,6 @@ export default function App() {
               </span>
             )}
           </button>
-
-          {!isLetterPage && (
-            <button
-              type="button"
-              className="test-newyear-btn"
-              onClick={handleInstantTestNewYear}
-              title="ข้ามไปหน้าจดหมายอวยพรปีใหม่ทันทีเพื่อทดลองดู"
-            >
-              <PartyPopper size={17} />
-              <span>เทสข้ามปี</span>
-            </button>
-          )}
         </div>
 
         <p className="hint-text">ลองแตะท้องฟ้าดูว</p>
