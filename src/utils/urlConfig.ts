@@ -1,8 +1,8 @@
 import { CountdownConfig } from '../types';
 import { getDefaultLetter, getDefaultTargetYear } from '../data/messages';
 
-const DEFAULT_TO = 'ที่รัก';
-const DEFAULT_FROM = 'เค้า';
+const DEFAULT_TO = 'ชินบี';
+const DEFAULT_FROM = 'ผม';
 const DEFAULT_SUBTITLE = 'อีกไม่นานก็ข้ามปีไปด้วยกันแล้วนะ';
 
 export function loadConfigFromUrl(): CountdownConfig {

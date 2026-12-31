@@ -54,8 +54,8 @@ export default function CustomizeModal({ open, config, onSave, onClose }: Custom
 
   const handleApply = (e: React.FormEvent) => {
     e.preventDefault();
-    const cleanTo = draft.to.trim() || 'ที่รัก';
-    const cleanFrom = draft.from.trim() || 'เค้า';
+    const cleanTo = draft.to.trim() || 'ชินบี';
+    const cleanFrom = draft.from.trim() || 'ผม';
     const cleanYear =
       Number.isInteger(draft.year) && draft.year >= 2025 && draft.year <= 2100
         ? draft.year
@@ -75,10 +75,10 @@ export default function CustomizeModal({ open, config, onSave, onClose }: Custom
   const handleReset = () => {
     const year = getDefaultTargetYear();
     setDraft({
-      to: 'ที่รัก',
-      from: 'เค้า',
+      to: 'ชินบี',
+      from: 'ผม',
       subtitle: 'อีกไม่นานก็ข้ามปีไปด้วยกันแล้วนะ',
-      letter: getDefaultLetter('ที่รัก', year),
+      letter: getDefaultLetter('ชินบี', year),
       year,
     });
   };
@@ -123,7 +123,7 @@ export default function CustomizeModal({ open, config, onSave, onClose }: Custom
                 maxLength={40}
                 value={draft.to}
                 onChange={(e) => setDraft({ ...draft, to: e.target.value })}
-                placeholder="เช่น ที่รัก, เบบี๋, น้องมิ้นต์"
+                placeholder="เช่น ชินบี, เบบี๋, น้องมิ้นต์"
               />
             </label>
             <label className="field">
@@ -133,7 +133,7 @@ export default function CustomizeModal({ open, config, onSave, onClose }: Custom
                 maxLength={40}
                 value={draft.from}
                 onChange={(e) => setDraft({ ...draft, from: e.target.value })}
-                placeholder="เช่น เค้า, พี่บอส"
+                placeholder="เช่น ผม, พี่บอส"
               />
             </label>
           </div>
