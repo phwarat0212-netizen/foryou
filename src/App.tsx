@@ -90,13 +90,6 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
-  const navigateBackToCountdown = useCallback(() => {
-    setPage('countdown');
-    setRouteHash('countdown');
-    setNowMs(Date.now());
-    navigatedRef.current = false;
-  }, []);
-
   // Sync with browser Back / Forward buttons
   useEffect(() => {
     const onPopState = () => {
@@ -290,7 +283,6 @@ export default function App() {
           <NewYearLetterPage
             config={config}
             isTestMode={false}
-            onBackToCountdown={navigateBackToCountdown}
             onMoreFireworks={handleMoreFireworks}
             onCelebrateBurst={() => {
               skyRef.current?.burstHearts(window.innerWidth / 2, window.innerHeight * 0.48, 22);

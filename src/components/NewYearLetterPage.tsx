@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  ArrowLeft,
   Heart,
   Image,
   Lock,
@@ -14,7 +13,6 @@ import { PHOTO_SLOTS, PhotoFrameConfig } from '../data/photos';
 interface NewYearLetterPageProps {
   config: CountdownConfig;
   isTestMode: boolean;
-  onBackToCountdown: () => void;
   onMoreFireworks: () => void;
   onCelebrateBurst: () => void;
 }
@@ -76,7 +74,6 @@ const LETTER_PASSCODE = '2702';
 export default function NewYearLetterPage({
   config,
   isTestMode,
-  onBackToCountdown,
   onMoreFireworks,
   onCelebrateBurst,
 }: NewYearLetterPageProps) {
@@ -289,15 +286,6 @@ export default function NewYearLetterPage({
           >
             <Sparkles size={16} />
             จุดพลุเพิ่มอีก
-          </button>
-
-          <button
-            type="button"
-            className="action-secondary-btn"
-            onClick={onBackToCountdown}
-          >
-            <ArrowLeft size={15} />
-            กลับหน้าเคาท์ดาวน์
           </button>
         </div>
       </div>
