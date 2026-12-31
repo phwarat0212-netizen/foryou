@@ -127,13 +127,15 @@ export default function NewYearLetterPage({
   }, []);
 
   return (
-    <section className="letter-page-layout" aria-live="polite">
+    <section className={`letter-page-layout ${unlocked ? 'is-unlocked' : 'is-locked'}`} aria-live="polite">
       {/* Left overlapping Polaroid stack (3 frames) */}
-      <aside className="polaroid-stack polaroid-stack-left" aria-label="กรอบรูปฝั่งซ้าย">
-        {leftSlots.map((slot, index) => (
-          <PolaroidCard key={slot.id} slot={slot} index={index} />
-        ))}
-      </aside>
+      {unlocked && (
+        <aside className="polaroid-stack polaroid-stack-left" aria-label="กรอบรูปฝั่งซ้าย">
+          {leftSlots.map((slot, index) => (
+            <PolaroidCard key={slot.id} slot={slot} index={index} />
+          ))}
+        </aside>
+      )}
 
       {/* Center Letter Content */}
       <div className="letter-page-center">
@@ -301,11 +303,13 @@ export default function NewYearLetterPage({
       </div>
 
       {/* Right overlapping Polaroid stack (3 frames) */}
-      <aside className="polaroid-stack polaroid-stack-right" aria-label="กรอบรูปฝั่งขวา">
-        {rightSlots.map((slot, index) => (
-          <PolaroidCard key={slot.id} slot={slot} index={index + 3} />
-        ))}
-      </aside>
+      {unlocked && (
+        <aside className="polaroid-stack polaroid-stack-right" aria-label="กรอบรูปฝั่งขวา">
+          {rightSlots.map((slot, index) => (
+            <PolaroidCard key={slot.id} slot={slot} index={index + 3} />
+          ))}
+        </aside>
+      )}
     </section>
   );
 }
