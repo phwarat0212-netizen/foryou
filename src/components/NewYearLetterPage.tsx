@@ -80,7 +80,7 @@ export default function NewYearLetterPage({
   onEditLetter,
   onCelebrateBurst,
 }: NewYearLetterPageProps) {
-  const [folded, setFolded] = useState(false);
+  const [folded, setFolded] = useState(true);
 
   const leftSlots = PHOTO_SLOTS.filter((slot) => slot.side === 'left');
   const rightSlots = PHOTO_SLOTS.filter((slot) => slot.side === 'right');
@@ -136,7 +136,7 @@ export default function NewYearLetterPage({
             </div>
             <div className="envelope-prompt">
               <span className="envelope-title">จดหมายอวยพรถึง {config.to}</span>
-              <span className="envelope-sub">กดเพื่อเปิดอ่านอีกครั้งนะ</span>
+              <span className="envelope-sub">กดเพื่อเปิดอ่านนะ</span>
             </div>
           </button>
         ) : (
