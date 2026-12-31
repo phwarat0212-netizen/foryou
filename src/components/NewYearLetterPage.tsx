@@ -162,7 +162,7 @@ export default function NewYearLetterPage({
               </button>
             </div>
 
-            <p className="letter-salutation">ถึง {config.to} คนเก่งของ{config.from},</p>
+            <p className="letter-salutation">สวัสดีปีใหม่นะ{config.to}</p>
             <p className="letter-body">{config.letter}</p>
 
             <div className="wish-chips" aria-label="คำอวยพรปีใหม่">
@@ -176,7 +176,7 @@ export default function NewYearLetterPage({
 
             <div className="letter-signature">
               <span>ด้วยรักและหวังดีเสมอ</span>
-              <strong>— {config.from}</strong>
+              <strong>— Ph</strong>
             </div>
           </article>
         )}

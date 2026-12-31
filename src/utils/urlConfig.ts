@@ -16,7 +16,7 @@ export function loadConfigFromUrl(): CountdownConfig {
   const to = (params.get('to') || '').trim().slice(0, 40) || DEFAULT_TO;
   const from = (params.get('from') || '').trim().slice(0, 40) || DEFAULT_FROM;
   const subtitle = (params.get('sub') || '').trim().slice(0, 100) || DEFAULT_SUBTITLE;
-  const letter = (params.get('msg') || '').trim().slice(0, 600) || getDefaultLetter(to, year);
+  const letter = (params.get('msg') || '').trim().slice(0, 2000) || getDefaultLetter(to, year);
 
   return { to, from, subtitle, letter, year };
 }

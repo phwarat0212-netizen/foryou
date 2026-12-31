@@ -165,7 +165,7 @@ export default function CustomizeModal({ open, config, onSave, onClose }: Custom
             <span>จดหมายตอนเที่ยงคืน</span>
             <textarea
               rows={4}
-              maxLength={600}
+              maxLength={2000}
               value={draft.letter}
               onChange={(e) => setDraft({ ...draft, letter: e.target.value })}
               placeholder="เขียนความในใจน่ารักๆ ไว้เปิดอ่านตอนเที่ยงคืน..."
