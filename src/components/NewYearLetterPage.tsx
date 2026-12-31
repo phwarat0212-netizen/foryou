@@ -116,7 +116,7 @@ export default function NewYearLetterPage({
         </h1>
 
         <p className="celebration-sub">
-          เย้! ข้ามปีมาด้วยกันอีกปีแล้วนะ ขอบคุณที่เป็นความสุขของ{config.from} 🤍
+          เย้! ข้ามปีมาด้วยกันแล้วนะ ขอบคุณที่เป็นความสุขของ{config.from}นะ
         </p>
 
         {folded ? (
@@ -176,7 +176,7 @@ export default function NewYearLetterPage({
 
             <div className="letter-signature">
               <span>ด้วยรักและหวังดีเสมอ</span>
-              <strong>— {config.from} 🤍</strong>
+              <strong>— {config.from}</strong>
             </div>
           </article>
         )}

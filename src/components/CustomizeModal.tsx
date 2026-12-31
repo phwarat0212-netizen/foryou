@@ -98,7 +98,7 @@ export default function CustomizeModal({ open, config, onSave, onClose }: Custom
         <div className="modal-header">
           <div>
             <h2 id="customize-modal-title" className="modal-title">
-              ปรับข้อความส่งให้แฟน 💌
+              ปรับข้อความส่งให้แฟน
             </h2>
             <p className="modal-subtitle">
               แก้ชื่อและจดหมายแล้วคัดลอกลิงก์ส่งให้คนพิเศษได้เลย
@@ -205,7 +205,7 @@ export default function CustomizeModal({ open, config, onSave, onClose }: Custom
               คืนค่าเริ่มต้น
             </button>
             <button type="submit" className="btn-primary">
-              บันทึกข้อความ ✨
+              บันทึกข้อความ
             </button>
           </div>
         </form>

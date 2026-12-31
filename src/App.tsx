@@ -148,9 +148,9 @@ export default function App() {
   // Update browser tab title warmly
   useEffect(() => {
     if (isLetterPage) {
-      document.title = `จดหมายปีใหม่ ${config.year} · ถึง${config.to} 💌`;
+      document.title = `จดหมายปีใหม่ ${config.year} · ถึง${config.to}`;
     } else {
-      document.title = `เคาท์ดาวน์ปีใหม่ ${config.year} · ถึง${config.to} ✨`;
+      document.title = `เคาท์ดาวน์ปีใหม่ ${config.year} · ถึง${config.to}`;
     }
   }, [isLetterPage, config.year, config.to]);
 
@@ -183,7 +183,7 @@ export default function App() {
     setSoundOn((prev) => {
       const next = !prev;
       musicBox.setEnabled(next);
-      showToast(next ? 'เปิดเสียงกระดิ่งแล้ว 🔔' : 'ปิดเสียงแล้ว');
+      showToast(next ? 'เปิดเสียงกระดิ่งแล้ว' : 'ปิดเสียงแล้ว');
       return next;
     });
   };
@@ -196,7 +196,7 @@ export default function App() {
     setRouteHash('countdown');
     setPreviewTargetMs(Date.now() + 10_200);
     setNowMs(Date.now());
-    showToast('เทสนับถอยหลัง 10 วิสุดท้าย ✨');
+    showToast('เทสนับถอยหลัง 10 วิสุดท้าย');
   };
 
   const handleInstantTestNewYear = (e: React.MouseEvent) => {
@@ -204,7 +204,7 @@ export default function App() {
     navigatedRef.current = true;
     setPreviewTargetMs(null);
     navigateToLetterPage(true);
-    showToast('ข้ามปีแล้ว! เปิดอ่านจดหมายได้เลย 💌');
+    showToast('ข้ามปีแล้ว! เปิดอ่านจดหมายได้เลย');
   };
 
   const handleExitPreview = (e: React.MouseEvent) => {
@@ -409,7 +409,7 @@ export default function App() {
           )}
         </div>
 
-        <p className="hint-text">แตะตรงไหนบนท้องฟ้าก็ได้ จะมีหัวใจลอยขึ้นมา ✨</p>
+        <p className="hint-text">ลองแตะท้องฟ้าดูว</p>
       </footer>
 
       {/* Cute floating toast */}
@@ -425,7 +425,7 @@ export default function App() {
         config={config}
         onSave={(next) => {
           setConfig(next);
-          showToast('บันทึกข้อความแล้ว คัดลอกลิงก์ส่งได้เลย 💌');
+          showToast('บันทึกข้อความแล้ว คัดลอกลิงก์ส่งได้เลย');
         }}
         onClose={() => setModalOpen(false)}
       />

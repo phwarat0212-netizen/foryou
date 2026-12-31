@@ -18,7 +18,7 @@ export default function CountdownDisplay({ timeLeft, isFinalCountdown }: Countdo
         <span key={finalNumber} className="final-number">
           {finalNumber}
         </span>
-        <span className="final-caption">เตรียมตัวนะ... ✨</span>
+        <span className="final-caption">เตรียมตัวนะ...</span>
       </div>
     );
   }
